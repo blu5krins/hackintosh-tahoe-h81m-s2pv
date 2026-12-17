@@ -84,6 +84,10 @@ Use `GRUB/grub.cfg` with the existing GRUB UEFI installation. The Tahoe entry lo
 
 The repository configuration was validated from Windows with `ocvalidate` 1.0.5. Tahoe boot and FileVault unlock were not retested during repository preparation.
 
+## macOS screenshots
+
+Screenshots captured directly in macOS Tahoe will be uploaded here as soon as possible to show the system running on the Gigabyte H81M-S2PV.
+
 ## Contributing
 
 Feel free to improve the documentation and build scripts or submit a pull request. Hardware test results and fixes for the [known issues](#known-issues-and-unverified-features) are especially welcome. Include your motherboard and BIOS version, macOS build, OpenCore version, and the steps needed to reproduce the result. Remove SMBIOS identifiers, MAC addresses, passwords, and recovery keys before sharing configurations or logs.

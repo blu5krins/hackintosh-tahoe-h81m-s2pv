@@ -60,3 +60,14 @@ Keep private identity values and build output outside Git. Use the upstream rele
 Use `GRUB/grub.cfg` with the existing GRUB UEFI installation. The Tahoe entry looks for `/EFI/TAHOE-INTERNAL.TAG` on the internal EFI System Partition, then launches OpenCore through `/EFI/BOOT/BOOTX64.EFI`. Keep the marker on the intended internal EFI partition only. The Windows entry opens Windows Boot Manager and is selected automatically after eight seconds.
 
 The repository configuration was validated from Windows with `ocvalidate` 1.0.5. Tahoe boot and FileVault unlock were not retested during repository preparation.
+
+## Credits and acknowledgments
+
+- **Acidanthera and the OpenCore contributors** for the bootloader, EFI utilities, drivers, and OpenCanopy resources used by this build. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OcBinaryData](https://github.com/acidanthera/OcBinaryData)
+- **The Lilu, VirtualSMC, and RestrictEvents maintainers** for the kexts used in this configuration. [Lilu](https://github.com/acidanthera/Lilu) · [VirtualSMC](https://github.com/acidanthera/VirtualSMC) · [RestrictEvents](https://github.com/acidanthera/RestrictEvents)
+- **Mieze and the RealtekRTL8111 contributors** for the Ethernet driver used on this PC. [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X)
+- **Dortania's contributors** for the Haswell configuration guide, installer instructions, and prebuilt ACPI tables. [OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/) · [Prebuilt SSDTs](https://dortania.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html)
+- **CorpNewt** for the SMBIOS and plist tools referenced in the installation guide. [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) · [ProperTree](https://github.com/corpnewt/ProperTree)
+- **kodowiec, mhaeuser, vit9696, and the issue participants** for documenting and investigating the Tahoe FileVault failure and sharing the APFS workaround used here. Thanks also to **u/tetenc555** and the r/hackintosh community for sharing and testing the same workaround. [Acidanthera issue #2499](https://github.com/acidanthera/bugtracker/issues/2499) · [r/hackintosh discussion](https://www.reddit.com/r/hackintosh/comments/1mc8g1p/after_updating_to_macos_tahoe_on_login_screen_it/)
+- **The GNU GRUB developers** for the bootloader and manual used in the dual-boot setup. [GNU GRUB manual](https://www.gnu.org/software/grub/manual/grub/)
+- **Apple Support** for the documentation used to prepare a full macOS installer. [Create a bootable macOS installer](https://support.apple.com/en-us/101578)

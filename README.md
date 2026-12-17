@@ -19,7 +19,30 @@ OpenCore **1.0.5** configuration for dual-booting macOS Tahoe **26.3 (25D125)** 
 | Wi-Fi adapter | TP-Link USB (2357:0111) |
 | Bluetooth adapter | Realtek USB (0BDA:8771) |
 
-OpenCore uses the `MacPro7,1` SMBIOS. The Wi-Fi and Bluetooth entries describe the installed hardware. Their operation under Tahoe has not been verified.
+OpenCore uses the `MacPro7,1` SMBIOS.
+
+## Benchmarks
+
+These results are Windows 10 Pro baselines from the same PC. Tahoe performance has not been measured.
+
+| Test | Result | Test conditions |
+| --- | --- | --- |
+| Intel Core i5-4690 LZMA benchmark | 14,949 MIPS overall, 15,554 MIPS compression, 14,344 MIPS decompression | 7-Zip 26.04 x86, four threads, one pass with 4, 8, and 16 MiB dictionaries, December 17, 2026 |
+| RX 5700 XT WebGL 2 rendering check | 0 mismatched pixels across 24 frames in 1.092 s | 1920 × 1080, Microsoft Edge headless, ANGLE Direct3D 11, Radeon driver 32.0.21045.29003, December 15, 2026 |
+
+The CPU figures are the average compression and decompression ratings and the combined rating printed by `7zr.exe b 1 -mmt=4 -md=24`. [7-Zip benchmark methodology](https://www.7-cpu.com/)
+
+The graphics test uploaded a known pattern, rendered it through a shader, and read the pixels back for comparison. The elapsed time covers pattern generation, rendering, readback, and verification. Gaming frame rate, video decoding, and full VRAM coverage remain unmeasured.
+
+## Known issues and unverified features
+
+| Area | Status |
+| --- | --- |
+| Tahoe graphics | Small black and white squares appeared over the desktop, including areas outside the YouTube video. The issue did not appear in the Windows desktop capture or the short graphics check above. The cause is unresolved, and Metal acceleration under Tahoe has not been verified. |
+| USB ports | A board-specific USB map has not been completed. `USBToolBox.kext` and `XhciPortLimit` are disabled in this snapshot. |
+| Wireless | The TP-Link USB Wi-Fi adapter and Realtek USB Bluetooth adapter are present, but their operation under Tahoe has not been verified. |
+| Audio | `AppleALC.kext` is disabled. Onboard audio under Tahoe has not been verified. |
+| Storage responsiveness | App launches were reported as slow on the Tahoe HDD. There are no timed launch or disk throughput measurements for Tahoe. |
 
 ## FileVault preboot fix
 

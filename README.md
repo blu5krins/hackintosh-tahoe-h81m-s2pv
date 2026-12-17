@@ -84,8 +84,17 @@ Use `GRUB/grub.cfg` with the existing GRUB UEFI installation. The Tahoe entry lo
 
 The repository configuration was validated from Windows with `ocvalidate` 1.0.5. Tahoe boot and FileVault unlock were not retested during repository preparation.
 
+## Contributing
+
+Feel free to improve the documentation and build scripts or submit a pull request. Hardware test results and fixes for the [known issues](#known-issues-and-unverified-features) are especially welcome. Include your motherboard and BIOS version, macOS build, OpenCore version, and the steps needed to reproduce the result. Remove SMBIOS identifiers, MAC addresses, passwords, and recovery keys before sharing configurations or logs.
+
+## License
+
+The original documentation and `build_efi.py` are available under the [MIT License](LICENSE). Redistribution terms for the adapted `OpenCore/config.plist` are unconfirmed. The upstream tools, drivers, and kexts have their own terms.
+
 ## Credits and acknowledgments
 
+- **PreDexine** for the Haswell Tahoe OpenCore configuration used as a starting point for this build. [Hackintosh-Tahoe-Haswell](https://github.com/PreDexine/Hackintosh-Tahoe-Haswell)
 - **Acidanthera and the OpenCore contributors** for the bootloader, EFI utilities, drivers, and OpenCanopy resources used by this build. [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) · [OcBinaryData](https://github.com/acidanthera/OcBinaryData)
 - **The Lilu, VirtualSMC, and RestrictEvents maintainers** for the kexts used in this configuration. [Lilu](https://github.com/acidanthera/Lilu) · [VirtualSMC](https://github.com/acidanthera/VirtualSMC) · [RestrictEvents](https://github.com/acidanthera/RestrictEvents)
 - **Mieze and the RealtekRTL8111 contributors** for the Ethernet driver used on this PC. [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X)

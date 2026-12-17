@@ -1,51 +1,62 @@
-# macOS Tahoe di Gigabyte H81M-S2PV
+# Hackintosh Tahoe H81M-S2PV
 
-Konfigurasi OpenCore **1.0.5** untuk macOS Tahoe **26.3 (25D125)** dan dual boot Windows 10. Snapshot ini berasal dari konfigurasi yang dipasang ke EFI internal pada 15 Desember 2026. Setelah pemasangan, hash konfigurasi dan driver APFS di partisi EFI internal dicocokkan dengan sumbernya.
+OpenCore **1.0.5** configuration for dual-booting macOS Tahoe **26.3 (25D125)** and Windows 10 Pro on a Gigabyte H81M-S2PV. This snapshot comes from the configuration installed on the internal EFI System Partition on December 15, 2026. After installation, the configuration and APFS driver on that partition matched their source files by SHA-256.
 
-| Komponen | Konfigurasi |
+[Start with the step-by-step installation guide](INSTALL.md) for a fresh installation, including USB preparation, FileVault verification, and dual boot.
+
+## PC specifications
+
+| Component | Installed hardware |
 | --- | --- |
-| Motherboard | Gigabyte H81M-S2PV, BIOS F2 |
-| CPU | Intel Core i5-4690 (Haswell) |
-| GPU | AMD Radeon RX 5700 XT |
-| SMBIOS | MacPro7,1 |
-| Boot | GRUB UEFI, Windows sebagai pilihan awal, OpenCore untuk Tahoe |
+| Motherboard | Gigabyte H81M-S2PV with BIOS F2 |
+| CPU | Intel Core i5-4690 (Haswell), 4 cores and 4 threads, 3.50 GHz base clock |
+| Memory | 16 GB DDR3-1600 (2 × 8 GB) |
+| Graphics | AMD Radeon RX 5700 XT |
+| macOS drive | Seagate 1 TB HDD (ST1000DM003-1ER162), with a 151.37 GiB APFS partition for Tahoe |
+| Windows drive | MidasForce 256 GB SSD |
+| Additional drives | Two Seagate 500 GB HDDs (ST3500312CS and ST500DM002-1BD142) |
+| Ethernet | Realtek PCIe Gigabit Ethernet |
+| Wi-Fi adapter | TP-Link USB (2357:0111) |
+| Bluetooth adapter | Realtek USB (0BDA:8771) |
 
-## Perbaikan FileVault
+OpenCore uses the `MacPro7,1` SMBIOS. The Wi-Fi and Bluetooth entries describe the installed hardware. Their operation under Tahoe has not been verified.
 
-Gejalanya adalah kata sandi yang valid saat diverifikasi dari Recovery ditolak di layar unlock sebelum boot. Snapshot ini memakai `apfs_aligned.efi` sebagai driver aktif pertama di `UEFI → Drivers` dan mengatur `UEFI → APFS → EnableJumpstart` ke `false`. Gunakan konfigurasi dan driver tersebut pada EFI yang benar-benar dijalankan. Snapshot ini juga mempertahankan `OpenUsbKbDxe.efi`, `KeySupport=false`, dan `HashServices=true` dari pengaturan yang sudah terpasang. [Laporan FileVault Tahoe di Acidanthera](https://github.com/acidanthera/bugtracker/issues/2499)
+## FileVault preboot fix
 
-SHA-256 driver yang diverifikasi
+The preboot unlock screen rejected a password that Recovery had verified against the APFS volume. This configuration loads `apfs_aligned.efi` as the first enabled entry under `UEFI → Drivers` and sets `UEFI → APFS → EnableJumpstart` to `false`. Apply both settings to the EFI that boots Tahoe. The snapshot also retains the installed keyboard and firmware settings, including `OpenUsbKbDxe.efi`, `KeySupport=false`, and `HashServices=true`. [Acidanthera's Tahoe FileVault issue](https://github.com/acidanthera/bugtracker/issues/2499)
+
+The verified driver has the following SHA-256 hash.
 
 ```text
 1663fa54103cf808b45fda3f0385626d1f1899a9ed8258d21a827db4426ed408
 ```
 
-## Rakit EFI
+## Build the EFI directory
 
-Gunakan salinan EFI dari instalasi tersebut sebagai folder sumber. Untuk menyiapkan sumber dari rilis upstream, gunakan susunan `EFI/BOOT` dan `EFI/OC` serta komponen berikut.
+Use an existing copy of the EFI as the source directory. If assembling the source from upstream releases, use the `EFI/BOOT` and `EFI/OC` layout with these components.
 
-| Komponen | Sumber |
+| Component | Source |
 | --- | --- |
 | `BOOTx64.efi`, `OpenCore.efi`, `OpenRuntime.efi`, `ResetNvramEntry.efi`, `OpenCanopy.efi`, `OpenUsbKbDxe.efi`, `OpenShell.efi`, `ocvalidate` | [OpenCore 1.0.5 RELEASE, X64](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.5) |
-| `apfs_aligned.efi`, `HfsPlus.efi`, sumber daya OpenCanopy di `OC/Resources` | [OcBinaryData](https://github.com/acidanthera/OcBinaryData) |
+| `apfs_aligned.efi`, `HfsPlus.efi`, OpenCanopy resources in `OC/Resources` | [OcBinaryData](https://github.com/acidanthera/OcBinaryData) |
 | `Lilu.kext` 1.7.1 | [Lilu](https://github.com/acidanthera/Lilu/releases) |
-| `VirtualSMC.kext` dan `SMCProcessor.kext` 1.3.7 | [VirtualSMC](https://github.com/acidanthera/VirtualSMC/releases) |
+| `VirtualSMC.kext` and `SMCProcessor.kext` 1.3.7 | [VirtualSMC](https://github.com/acidanthera/VirtualSMC/releases) |
 | `RestrictEvents.kext` 1.1.6 | [RestrictEvents](https://github.com/acidanthera/RestrictEvents/releases) |
 | `RealtekRTL8111.kext` 2.5.0 | [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X/releases) |
-| `SSDT-EC-DESKTOP.aml`, `SSDT-PLUG-DRTNIA.aml` | [ACPI prebuilt Dortania](https://dortania.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html) |
+| `SSDT-EC-DESKTOP.aml`, `SSDT-PLUG-DRTNIA.aml` | [Dortania's prebuilt SSDTs](https://dortania.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html) |
 
-Letakkan driver di `OC/Drivers`, kext di `OC/Kexts`, AML di `OC/ACPI`, dan OpenShell di `OC/Tools`. Jalankan dengan Python 3 dari direktori repo.
+Place drivers in `OC/Drivers`, kexts in `OC/Kexts`, AML files in `OC/ACPI`, and OpenShell in `OC/Tools`. Run the build script with Python 3 from the repository root.
 
 ```powershell
-python build_efi.py "path\ke\EFI" --identity-config "path\privat\config.plist"
+python build_efi.py "path\to\EFI" --identity-config "private\config.plist"
 ```
 
-Gunakan `--apfs-driver` atau `--usb-driver` jika kedua driver itu disimpan di luar folder sumber. Gunakan konfigurasi privat mesin ini sebagai sumber identitas agar hasil rakitan memakai nilai SMBIOS yang sama. Hasilnya ada di `build/EFI`. Validasi `build/EFI/OC/config.plist` dengan `ocvalidate` dari OpenCore 1.0.5 sebelum memakainya.
+Use `--apfs-driver` or `--usb-driver` when those drivers are stored outside the source directory. Pass the machine's private configuration to preserve its SMBIOS identity. The script writes the result to `build/EFI`. Before using it, validate `build/EFI/OC/config.plist` with `ocvalidate` from OpenCore 1.0.5.
 
-Repo ini menyediakan konfigurasi, perakit EFI, dan contoh menu GRUB. Unduh komponen EFI dari sumber masing-masing atau pakai salinan lokal yang sudah diverifikasi. Simpan identitas SMBIOS dan hasil build di luar commit.
+Keep private identity values and build output outside Git. Use the upstream releases or verified local copies for EFI binaries and kexts.
 
-## Menu dual boot
+## Dual-boot menu
 
-Gunakan `GRUB/grub.cfg` dengan instalasi GRUB UEFI yang sudah ada. Entri Tahoe mencari penanda `/EFI/TAHOE-INTERNAL.TAG` di partisi EFI internal lalu membuka `/EFI/BOOT/BOOTX64.EFI`. Simpan penanda tersebut hanya di EFI internal yang dituju. Entri Windows membuka Windows Boot Manager dan terpilih otomatis setelah delapan detik.
+Use `GRUB/grub.cfg` with the existing GRUB UEFI installation. The Tahoe entry looks for `/EFI/TAHOE-INTERNAL.TAG` on the internal EFI System Partition, then launches OpenCore through `/EFI/BOOT/BOOTX64.EFI`. Keep the marker on the intended internal EFI partition only. The Windows entry opens Windows Boot Manager and is selected automatically after eight seconds.
 
-Validasi repo dilakukan dari Windows. Pengujian boot Tahoe dan unlock FileVault tidak diulang saat repo ini dibuat.
+The repository configuration was validated from Windows with `ocvalidate` 1.0.5. Tahoe boot and FileVault unlock were not retested during repository preparation.
